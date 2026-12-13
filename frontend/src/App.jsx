@@ -11,6 +11,7 @@ import {
 
 import AlgorithmComparison from "./components/AlgorithmComparison";
 import "./App.css";
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
 
 function App() {
   const [text, setText] = useState("");
@@ -36,7 +37,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:5000/api/predict",
+        "  `${API_URL}/api/predict`,",
         {
           method: "POST",
           headers: {
