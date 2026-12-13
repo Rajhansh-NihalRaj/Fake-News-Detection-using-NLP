@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
 
 function AlgorithmComparison() {
   const [models, setModels] = useState([]);
@@ -7,7 +8,7 @@ function AlgorithmComparison() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://127.0.0.1:5000/api/models")
+    fetch(`${API_URL}/api/models`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to load model results");
